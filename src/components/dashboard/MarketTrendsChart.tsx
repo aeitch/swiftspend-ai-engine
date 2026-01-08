@@ -21,7 +21,7 @@ interface CustomTooltipProps {
 const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="glass-card p-3 border border-primary/30">
+      <div className="brand-card p-3 border border-primary/30">
         <p className="text-xs text-muted-foreground mb-1">{label} 2024</p>
         <p className="text-lg font-display font-bold text-gradient">
           ${(payload[0].value * 1000).toLocaleString()}
@@ -34,14 +34,14 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
 
 export const MarketTrendsChart = () => {
   return (
-    <div className="glass-card p-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+    <div className="brand-card p-6 animate-fade-in" style={{ animationDelay: '0.3s' }}>
       <div className="flex items-center justify-between mb-6">
         <h3 className="font-display font-semibold text-lg">Market Trends</h3>
         <div className="flex items-center gap-2">
           <button className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium">
             All
           </button>
-          <button className="px-3 py-1.5 rounded-lg text-muted-foreground hover:bg-secondary/50 text-sm font-medium transition-colors">
+          <button className="px-3 py-1.5 rounded-lg text-muted-foreground hover:bg-secondary text-sm font-medium transition-colors">
             Month
           </button>
         </div>
@@ -52,32 +52,32 @@ export const MarketTrendsChart = () => {
           <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="portfolioGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="hsl(156 72% 50%)" stopOpacity={0.4} />
-                <stop offset="100%" stopColor="hsl(156 72% 50%)" stopOpacity={0} />
+                <stop offset="0%" stopColor="hsl(175 80% 45%)" stopOpacity={0.4} />
+                <stop offset="100%" stopColor="hsl(175 80% 45%)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="marketGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="hsl(174 72% 56%)" stopOpacity={0.3} />
-                <stop offset="100%" stopColor="hsl(174 72% 56%)" stopOpacity={0} />
+                <stop offset="0%" stopColor="hsl(200 90% 50%)" stopOpacity={0.3} />
+                <stop offset="100%" stopColor="hsl(200 90% 50%)" stopOpacity={0} />
               </linearGradient>
             </defs>
             <XAxis 
               dataKey="month" 
               axisLine={false}
               tickLine={false}
-              tick={{ fill: 'hsl(215 20% 55%)', fontSize: 12 }}
+              tick={{ fill: 'hsl(215 15% 50%)', fontSize: 12 }}
               dy={10}
             />
             <YAxis 
               axisLine={false}
               tickLine={false}
-              tick={{ fill: 'hsl(215 20% 55%)', fontSize: 12 }}
+              tick={{ fill: 'hsl(215 15% 50%)', fontSize: 12 }}
               dx={-10}
             />
             <Tooltip content={<CustomTooltip />} />
             <Area
               type="monotone"
               dataKey="market"
-              stroke="hsl(174 72% 56%)"
+              stroke="hsl(200 90% 50%)"
               strokeWidth={2}
               fill="url(#marketGradient)"
               className="chart-glow"
@@ -85,7 +85,7 @@ export const MarketTrendsChart = () => {
             <Area
               type="monotone"
               dataKey="portfolio"
-              stroke="hsl(156 72% 50%)"
+              stroke="hsl(175 80% 45%)"
               strokeWidth={3}
               fill="url(#portfolioGradient)"
               className="chart-glow"
@@ -94,7 +94,7 @@ export const MarketTrendsChart = () => {
         </ResponsiveContainer>
       </div>
       
-      <div className="flex items-center gap-6 mt-4 pt-4 border-t border-border/50">
+      <div className="flex items-center gap-6 mt-4 pt-4 border-t border-border">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-accent" />
           <span className="text-sm text-muted-foreground">Your Portfolio</span>

@@ -13,10 +13,10 @@ export const BalanceCard = ({ balance, percentChange }: BalanceCardProps) => {
   }).format(balance);
 
   return (
-    <div className="glass-card p-6 animate-fade-in">
+    <div className="brand-card p-6 animate-fade-in">
       <div className="flex items-center justify-between mb-4">
         <span className="text-muted-foreground text-sm font-medium">Current Balance</span>
-        <button className="p-2 rounded-lg hover:bg-secondary/50 transition-colors">
+        <button className="p-2 rounded-lg hover:bg-secondary transition-colors">
           <MoreHorizontal className="w-5 h-5 text-muted-foreground" />
         </button>
       </div>

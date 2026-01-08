@@ -2,7 +2,7 @@ import { Brain, ChevronRight, Sparkles } from "lucide-react";
 
 export const AIStrategyCard = () => {
   return (
-    <div className="glass-card p-6 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+    <div className="brand-card p-6 animate-fade-in" style={{ animationDelay: '0.2s' }}>
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-primary/10 border border-primary/20">
