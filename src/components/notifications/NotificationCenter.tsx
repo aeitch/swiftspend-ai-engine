@@ -113,7 +113,7 @@ export const NotificationCenter = ({ isOpen, onClose }: NotificationCenterProps)
       
       {/* Panel */}
       <div className="fixed right-4 top-16 md:right-8 md:top-20 z-50 w-[calc(100vw-2rem)] max-w-md animate-scale-in">
-        <div className="glass-card border border-border overflow-hidden">
+        <div className="brand-card border border-border overflow-hidden bg-card">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-border">
             <div className="flex items-center gap-3">

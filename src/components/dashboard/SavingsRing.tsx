@@ -9,7 +9,7 @@ export const SavingsRing = ({ current, goal }: SavingsRingProps) => {
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   return (
-    <div className="glass-card p-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+    <div className="brand-card p-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
       <h3 className="text-muted-foreground text-sm font-medium mb-4">Daily Savings</h3>
       
       <div className="flex flex-col items-center">
@@ -21,7 +21,7 @@ export const SavingsRing = ({ current, goal }: SavingsRingProps) => {
               cy="100"
               r="85"
               fill="none"
-              stroke="hsl(222 30% 15%)"
+              stroke="hsl(210 20% 90%)"
               strokeWidth="12"
             />
             {/* Progress Ring */}
@@ -39,8 +39,8 @@ export const SavingsRing = ({ current, goal }: SavingsRingProps) => {
             />
             <defs>
               <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(174 72% 56%)" />
-                <stop offset="100%" stopColor="hsl(156 72% 50%)" />
+                <stop offset="0%" stopColor="hsl(200 90% 50%)" />
+                <stop offset="100%" stopColor="hsl(175 80% 45%)" />
               </linearGradient>
             </defs>
           </svg>
@@ -54,8 +54,8 @@ export const SavingsRing = ({ current, goal }: SavingsRingProps) => {
           </div>
         </div>
         
-        <div className="mt-4 flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20">
-          <span className="text-accent text-sm font-semibold">{percentage.toFixed(0)}%</span>
+        <div className="mt-4 flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+          <span className="text-primary text-sm font-semibold">{percentage.toFixed(0)}%</span>
           <span className="text-muted-foreground text-xs">of daily goal</span>
         </div>
       </div>

@@ -10,7 +10,7 @@ const allocations = [
 
 export const PortfolioAllocation = () => {
   return (
-    <div className="glass-card p-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+    <div className="brand-card p-6 animate-fade-in" style={{ animationDelay: '0.4s' }}>
       <div className="flex items-center justify-between mb-6">
         <h3 className="font-display font-semibold text-lg">Portfolio Allocation</h3>
         <button className="text-primary text-sm font-medium hover:text-primary/80 transition-colors">
@@ -38,8 +38,8 @@ export const PortfolioAllocation = () => {
               <div 
                 className="w-3 h-3 rounded-full"
                 style={{ 
-                  backgroundColor: index === 0 ? 'hsl(174 72% 56%)' : 
-                                   index === 1 ? 'hsl(156 72% 50%)' :
+                  backgroundColor: index === 0 ? 'hsl(200 90% 50%)' : 
+                                   index === 1 ? 'hsl(175 80% 45%)' :
                                    index === 2 ? 'hsl(217 91% 60%)' :
                                    index === 3 ? 'hsl(271 91% 65%)' : 
                                    'hsl(45 93% 47%)'

@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,13 +61,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        neon: {
-          cyan: "hsl(var(--neon-cyan))",
-          green: "hsl(var(--neon-green))",
-        },
-        navy: {
-          DEFAULT: "hsl(var(--deep-navy))",
-          light: "hsl(var(--navy-light))",
+        brand: {
+          blue: "hsl(var(--brand-blue))",
+          teal: "hsl(var(--brand-teal))",
+          navy: "hsl(var(--brand-navy))",
+          light: "hsl(var(--brand-light))",
         },
       },
       borderRadius: {
@@ -78,9 +76,9 @@ export default {
         "3xl": "1.5rem",
       },
       boxShadow: {
-        "glow-cyan": "var(--glow-cyan)",
-        "glow-green": "var(--glow-green)",
-        "glow-soft": "var(--glow-soft)",
+        "soft": "var(--shadow-soft)",
+        "medium": "var(--shadow-medium)",
+        "brand": "var(--shadow-brand)",
       },
       keyframes: {
         "accordion-down": {

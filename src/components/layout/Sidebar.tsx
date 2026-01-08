@@ -46,7 +46,7 @@ export const Sidebar = ({ isOpen, onToggle }: SidebarProps) => {
       `}>
         {/* Logo */}
         <div className="p-6 flex items-center justify-between">
-          <img src={logo} alt="SwiftSpend AI" className="h-10 w-auto" />
+          <img src={logo} alt="SwiftSpend" className="h-10 w-auto" />
           <button 
             onClick={onToggle}
             className="p-2 rounded-lg hover:bg-sidebar-accent transition-colors lg:hidden"

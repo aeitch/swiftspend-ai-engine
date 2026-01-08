@@ -138,7 +138,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
                 ].map((item, i) => (
                   <div 
                     key={item.label}
-                    className="glass-card p-4 flex items-center gap-3 animate-slide-in-right"
+                    className="brand-card p-4 flex items-center gap-3 animate-slide-in-right"
                     style={{ animationDelay: `${i * 100}ms` }}
                   >
                     <item.icon className="w-5 h-5 text-primary" />
@@ -286,7 +286,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
                 Your SwiftSpend AI account is ready. Let's start growing your wealth.
               </p>
 
-              <div className="glass-card p-6 max-w-md mx-auto mb-8 text-left">
+              <div className="brand-card p-6 max-w-md mx-auto mb-8 text-left">
                 <h4 className="font-semibold mb-4">Your Configuration</h4>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-sm">
@@ -338,7 +338,7 @@ export const OnboardingFlow = ({ onComplete }: OnboardingFlowProps) => {
             onClick={handleNext}
             disabled={!canProceed()}
             className={`
-              btn-neon flex items-center gap-2 px-8
+              btn-brand flex items-center gap-2 px-8
               ${!canProceed() ? 'opacity-50 cursor-not-allowed' : ''}
             `}
           >
