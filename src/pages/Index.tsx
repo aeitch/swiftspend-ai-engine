@@ -7,9 +7,29 @@ import { AIStrategyCard } from "@/components/dashboard/AIStrategyCard";
 import { MarketTrendsChart } from "@/components/dashboard/MarketTrendsChart";
 import { PortfolioAllocation } from "@/components/dashboard/PortfolioAllocation";
 import { QuickInvestButton } from "@/components/dashboard/QuickInvestButton";
+import { NotificationCenter } from "@/components/notifications/NotificationCenter";
+import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
+import { useNotifications } from "@/hooks/useNotifications";
+import { useOnboarding } from "@/hooks/useOnboarding";
 
 const Index = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { isOpen: notificationsOpen, setIsOpen: setNotificationsOpen, unreadCount } = useNotifications();
+  const { showOnboarding, isLoading, completeOnboarding } = useOnboarding();
+
+  // Show loading state briefly
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  // Show onboarding if not completed
+  if (showOnboarding) {
+    return <OnboardingFlow onComplete={completeOnboarding} />;
+  }
 
   return (
     <div className="min-h-screen bg-background flex">
@@ -17,7 +37,10 @@ const Index = () => {
       
       <main className="flex-1 p-4 md:p-6 lg:p-8 lg:pl-8 overflow-x-hidden">
         <div className="max-w-7xl mx-auto">
-          <Header />
+          <Header 
+            notificationCount={unreadCount} 
+            onNotificationClick={() => setNotificationsOpen(!notificationsOpen)} 
+          />
           
           {/* Main Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -42,6 +65,12 @@ const Index = () => {
           </div>
         </div>
       </main>
+
+      {/* Notification Center */}
+      <NotificationCenter 
+        isOpen={notificationsOpen} 
+        onClose={() => setNotificationsOpen(false)} 
+      />
     </div>
   );
 };

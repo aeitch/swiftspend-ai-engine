@@ -1,6 +1,11 @@
 import { Search, Bell, Download } from "lucide-react";
 
-export const Header = () => {
+interface HeaderProps {
+  notificationCount?: number;
+  onNotificationClick?: () => void;
+}
+
+export const Header = ({ notificationCount = 0, onNotificationClick }: HeaderProps) => {
   return (
     <header className="flex items-center justify-between gap-4 mb-8 pt-4 lg:pt-0">
       <div>
@@ -26,9 +31,16 @@ export const Header = () => {
         </button>
         
         {/* Notifications */}
-        <button className="relative p-2.5 rounded-xl bg-secondary border border-border hover:bg-secondary/80 transition-colors">
+        <button 
+          onClick={onNotificationClick}
+          className="relative p-2.5 rounded-xl bg-secondary border border-border hover:bg-secondary/80 transition-colors"
+        >
           <Bell className="w-5 h-5" />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full" />
+          {notificationCount > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-accent text-accent-foreground text-xs font-bold rounded-full px-1">
+              {notificationCount > 9 ? '9+' : notificationCount}
+            </span>
+          )}
         </button>
         
         {/* Avatar */}
