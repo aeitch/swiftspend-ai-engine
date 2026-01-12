@@ -1,4 +1,5 @@
 import { Search, Bell, Download } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface HeaderProps {
   notificationCount?: number;
@@ -29,6 +30,9 @@ export const Header = ({ notificationCount = 0, onNotificationClick }: HeaderPro
           <Download className="w-4 h-4" />
           Download
         </button>
+
+        {/* Theme Toggle */}
+        <ThemeToggle />
         
         {/* Notifications */}
         <button 
