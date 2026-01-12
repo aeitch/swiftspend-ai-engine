@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTheme } from "next-themes";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +16,7 @@ import { toast } from "sonner";
 
 export default function Settings() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
   
   // Profile state
   const [profile, setProfile] = useState({
@@ -30,7 +32,6 @@ export default function Settings() {
     currency: "USD",
     language: "en",
     timezone: "America/New_York",
-    theme: "light",
   });
 
   // Notification settings state
@@ -228,7 +229,7 @@ export default function Settings() {
                     </div>
                     <div className="space-y-2">
                       <Label>Theme</Label>
-                      <Select value={preferences.theme} onValueChange={(value) => setPreferences({ ...preferences, theme: value })}>
+                      <Select value={theme} onValueChange={setTheme}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select theme" />
                         </SelectTrigger>
