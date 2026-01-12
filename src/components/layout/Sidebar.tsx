@@ -17,7 +17,7 @@ const navItems = [
   { icon: Bell, label: 'Notifications', path: '#' },
   { icon: BarChart3, label: 'Market', path: '/market' },
   { icon: CreditCard, label: 'Payment', path: '#' },
-  { icon: Settings, label: 'Settings', path: '#' },
+  { icon: Settings, label: 'Settings', path: '/settings' },
 ];
 
 interface SidebarProps {
